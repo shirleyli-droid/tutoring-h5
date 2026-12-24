@@ -123,6 +123,10 @@
   .appitem .i svg{width:18px;height:18px}
   .appitem h4{font-size:13.5px;font-weight:800;margin-bottom:2px}
   .appitem p{font-size:11.5px;color:var(--ink2);line-height:1.5}
+  .shot{margin-top:16px}
+  .shot h4{font-size:15px;font-weight:800}
+  .shot p{font-size:12.5px;color:var(--ink2);line-height:1.5;margin:2px 0 8px}
+  .shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(0,0,0,.08)}
   .appnote{margin-top:12px;font-size:12px;color:var(--ink2);text-align:center;line-height:1.6}
   .appnote b{color:var(--mint)}
 
@@ -291,12 +295,17 @@
         </div>
         <div><h3>老师备课工具</h3><p>老师电脑上用，每个学生单独记录</p></div>
       </div>
-      <div class="applist">
-        <div class="appitem"><div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9.5 12l5 5M14.5 12l-5 5"/></svg></div><h4>错题记录</h4><p>试卷错题逐题记，写清错因</p></div>
-        <div class="appitem"><div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg></div><h4>薄弱点分析</h4><p>按知识点看哪里没掌握</p></div>
-        <div class="appitem"><div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></svg></div><h4>针对性备课</h4><p>薄弱的重讲，不稳的多练</p></div>
-        <div class="appitem"><div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div><h4>练习再检验</h4><p>课上练习记对错，看学会没</p></div>
-      </div>
+      <figure class="shot">
+        <h4>每道错题都记错因</h4>
+        <p>按知识点算得分率，哪里没掌握一眼看清</p>
+        <img src="tool-weak.png" width="880" height="818" loading="lazy" alt="薄弱点页面示例：去括号得分率 33%，列出每次错题和错因">
+      </figure>
+      <figure class="shot">
+        <h4>下节课讲什么，有依据</h4>
+        <p>薄弱的重讲，没学的安排新课，不稳的多练</p>
+        <img src="tool-advice.png" width="880" height="982" loading="lazy" alt="教学建议页面示例：重讲、安排新课、多练几题三组知识点">
+      </figure>
+      <p class="appnote">图中为示例数据，不是真实学生</p>
     </div>
     <div class="app" style="margin-top:14px">
       <div class="head">
