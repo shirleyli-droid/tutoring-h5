@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FF7A2F">
-<title>思维侦探 数学物理思维课</title>
-<meta name="description" content="小学、初中数学思维和物理思维。先猜一猜，再想明白。一对一或 2–3 人小班，老师上门。">
+<title>思维游乐场 数学物理思维课</title>
+<meta name="description" content="小学、初中数学思维和物理思维。在过山车、投篮和跷跷板里，先猜一猜，再想明白。一对一或 2–3 人小班，老师上门。">
 <link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=Kalam:wght@400;700&family=ZCOOL+QingKe+HuangYou&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--or:#FF7A2F;--bl:#2338C4;--ink:#161B3D;--red:#D9202E;--ye:#FFE14D;
@@ -30,42 +30,48 @@ a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--ye);outline-offset:3px}
 
-.hero{background:var(--or);overflow:hidden;padding-top:max(34px,env(safe-area-inset-top,0px));padding-bottom:0}
+.hero{background:var(--or);overflow:hidden;padding:max(34px,env(safe-area-inset-top,0px)) 0 0}
+.hero .in{max-width:calc(1080px + 2*max(5vw,20px));padding:0 max(5vw,20px)}
 .hero .lead{font-size:clamp(18px,2.1vw,22px);font-weight:700;margin-top:14px}
-.hero svg{width:calc(100% + 40px);max-width:none;margin:14px -20px -34px}
-@media(min-width:820px){.hero .in{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:center}.hero svg{width:112%;margin:10px 0 -50px}}
+.hero svg{width:100%;height:clamp(310px,38vw,470px);max-width:none;margin-top:6px}
+#wheel{transform-origin:770px 176px;animation:turn 40s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
 
 .game{background:var(--bl);color:#fff}
-.tabs{display:flex;gap:6px}
-.tabs button{flex:1;max-width:190px;min-height:48px;border-radius:12px 12px 0 0;background:#5264DF;font-weight:700}
-.tabs [aria-selected=true]{background:#fff;color:var(--ink)}
-.desk{display:grid;background:#fff;color:var(--ink);border-radius:0 0 18px 18px;overflow:hidden}
-.sheet{background:var(--grid);padding:22px clamp(14px,3vw,34px) 26px}
-.q{font-size:18px;font-weight:700;margin-bottom:14px}
-.steps{list-style:none;display:grid;gap:6px}
-.steps button{width:100%;min-height:52px;text-align:left;font:700 clamp(22px,3vw,28px)/1.3 var(--hand);color:var(--bl);padding:6px 14px;border:3px solid transparent;border-radius:26px}
-.steps button:hover{background:#2338c412}
-.steps .ok{opacity:.55}
-.steps .hit{border-color:var(--red);color:var(--red);opacity:1}
-.find{padding:24px clamp(18px,3vw,34px) 28px;background:var(--ye)}
+.desk{display:grid;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden}
+.court{background:#BFE6FA}
+.court svg{width:100%}
+.panel{padding:20px clamp(18px,3vw,30px) 26px;background:var(--ye)}
+.ctl{display:grid;grid-template-columns:3em 1fr 3.4em;gap:10px;align-items:center;font-weight:700;min-height:46px}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:34px;accent-color:var(--bl);touch-action:pan-y}
+#shoot{width:100%;min-height:52px;margin:8px 0 18px;border-radius:99px;background:var(--red);color:#fff;font-size:18px;font-weight:700}
+#shoot:disabled{opacity:.55}
+.find{min-height:190px}
 .find .big{font-family:var(--t);font-size:30px;line-height:1.2}
-.find dl{margin-top:12px;display:grid;gap:12px}
+.find dl{margin-top:8px;display:grid;gap:8px}
 .find dt{font-weight:700}
-@media(min-width:820px){.desk{grid-template-columns:1.1fr 1fr}.find{min-height:370px}}
+@media(min-width:820px){.desk{grid-template-columns:1.5fr 1fr}.court{display:grid;align-items:end}}
 
-.files{display:grid;gap:22px}
-.file{--c:var(--or);position:relative;margin-top:26px;background:var(--c);color:var(--f,var(--ink));border-radius:0 16px 16px 16px;padding:22px}
-.file::before{content:"";position:absolute;left:0;top:-24px;width:44%;height:25px;background:var(--c);border-radius:12px 12px 0 0}
-.file h3{font:400 31px/1.15 var(--t)}
-.file ul{list-style:none;margin-top:12px}
-.file li{padding:8px 0;border-top:2px solid color-mix(in srgb,currentColor 25%,transparent)}
-@media(min-width:760px){.files{grid-template-columns:repeat(3,1fr)}}
+.rides{display:grid;gap:22px}
+.ride{background:var(--c);color:var(--f,var(--ink));border-radius:20px;overflow:hidden}
+.ride svg{width:100%;background:var(--k)}
+.ride div{padding:18px 22px 22px}
+.ride h3{font:400 31px/1.15 var(--t)}
+.ride .ask{font-weight:700;font-size:17px;margin-top:10px}
+.ride details{margin-top:12px}
+.ride summary{display:inline-grid;place-items:center;list-style:none;cursor:pointer;min-height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}
+.ride summary::-webkit-details-marker{display:none}
+.ride details p{margin-top:10px}
+@media(min-width:900px){.rides{grid-template-columns:repeat(3,1fr)}}
 
 .proof{background:var(--ye)}
-.way{list-style:none;counter-reset:w}
-.way li{counter-increment:w;position:relative;padding:18px 0 18px 66px;border-top:2px solid var(--ink)}
-.way li::before{content:counter(w);position:absolute;left:4px;top:18px;font:400 50px/1 var(--t);color:var(--red)}
-.way b{display:block;font:400 28px/1.2 var(--t)}
+.way{list-style:none;position:relative}
+.way li{position:relative;padding:0 0 34px 104px;min-height:112px}
+.way li:not(:last-child)::before{content:"";position:absolute;left:36px;top:70px;bottom:-6px;border-left:6px dotted var(--ink)}
+.way svg{position:absolute;left:0;top:0;width:78px}
+.way b{display:block;font:400 30px/1.2 var(--t);padding-top:8px}
+@media(min-width:760px){.way{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.way li{padding:96px 0 0}.way li:not(:last-child)::before{left:92px;right:-8px;top:36px;bottom:auto;border-left:0;border-top:6px dotted var(--ink)}}
 .note{margin-top:22px}
 
 .who{background:var(--or)}
@@ -81,13 +87,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .who{overflow:hidden}
 @media(min-width:760px){.who .in{grid-template-columns:340px 1fr;gap:70px;align-items:center}}
 
-.fee{width:100%;border-collapse:collapse}
-.fee td{padding:16px 0;border-top:2px solid var(--ink);vertical-align:top}
-.fee tr:last-child td{border-bottom:2px solid var(--ink)}
-.fee td:first-child{font-weight:700;font-size:18px;padding-right:12px}
-.fee small{display:block;font-weight:400;font-size:15px}
-.fee td:last-child{text-align:right;white-space:nowrap}
-.fee strong{font:400 36px/1 var(--t);color:var(--red)}
+.pass{display:grid;grid-template-columns:1fr 118px;color:#fff;background:radial-gradient(circle at calc(100% - 118px) 0,#fff 13px,transparent 14px),radial-gradient(circle at calc(100% - 118px) 100%,#fff 13px,transparent 14px),var(--c);border-radius:18px;margin-top:16px}
+.pass>*{padding:22px 20px}
+.pass h3{font:400 30px/1.15 var(--t)}
+.pass>:last-child{border-left:3px dashed #ffffff99;display:grid;place-items:center;text-align:center;font-weight:700;padding:14px 10px}
+.pass strong{font:400 42px/1 var(--t);display:block}
+.pass a{text-underline-offset:4px;padding:10px 0}
+@media(min-width:760px){.fees{display:grid;grid-template-columns:1fr 1fr;gap:22px}}
 
 .code{background:#fff;padding-top:0}
 .code .in{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between;background:var(--ye);border-radius:18px;padding:22px 24px}
@@ -106,64 +112,80 @@ footer{padding:20px;text-align:center;font-size:13px}
 .bar{position:fixed;inset:auto 0 0;z-index:9;background:#fff;display:flex;justify-content:center;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 14px #161b3d26}
 .bar a{flex:1;max-width:260px;min-height:50px;display:grid;place-items:center;border-radius:99px;font-weight:700;font-size:17px;text-decoration:none;box-shadow:inset 0 0 0 2px var(--ink)}
 .bar a:last-child{flex:1.5;background:var(--red);color:#fff;box-shadow:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#wheel{animation:none}}
 </style>
 </head>
 <body>
 
-<header class="band hero"><div class="in">
-  <div>
-    <h1><span>先猜一猜，</span><span>再想明白</span></h1>
+<header class="hero"><div class="in">
+    <h1><span>数学和物理，</span><span>藏在游乐场里</span></h1>
     <p class="lead">小学、初中 数学思维 / 物理思维</p>
     <p>一对一或 2–3 人小班，每节 60 分钟</p>
     <p>上门：汉塘盛景苑、明星雅苑、高增和祥苑、蚌湖附近</p>
   </div>
-  <svg viewBox="0 0 640 540" aria-hidden="true">
-    <defs>
-      <pattern id="gr" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#C5D0F5" stroke-width="1.6"/></pattern>
-      <clipPath id="lens"><circle cx="392" cy="196" r="100"/></clipPath>
-    </defs>
-    <g transform="rotate(-5 300 300)">
-      <path d="M72 62h440v520H72z" fill="#D85A14"/><path d="M56 46h440v520H56z" fill="#fff"/><path d="M56 46h440v520H56z" fill="url(#gr)"/>
-      <path d="M104 46v520" stroke="#F28A93" stroke-width="3"/>
-      <path d="M122 400H476M122 400V112" fill="none" stroke="#161B3D" stroke-width="5" stroke-linecap="round"/><path d="M126 379 L134 357 L142 336 L150 317 L158 298 L166 281 L174 264 L182 249 L190 235 L198 222 L206 210 L214 199 L222 189 L230 181 L238 173 L246 166 L254 161 L262 157 L270 153 L278 151 L286 150 L294 150 L302 151 L310 153 L318 157 L326 161 L334 166 L342 173 L350 181 L358 189 L366 199 L374 210 L382 222 L390 235 L398 249 L406 264 L414 281 L422 298 L430 317 L438 336 L446 357 L454 379" fill="none" stroke="#2338C4" stroke-width="8" stroke-linecap="round"/><g fill="#FF7A2F" stroke="#161B3D" stroke-width="4"><circle cx="126" cy="379" r="13"/><circle cx="167" cy="279" r="13"/><circle cx="208" cy="207" r="13"/><circle cx="249" cy="164" r="13"/><circle cx="290" cy="150" r="13"/></g>
-    </g>
-    <path d="m466 278 116 128" stroke="#D85A14" stroke-width="46" stroke-linecap="round" transform="translate(12 14)"/>
-    <path d="m462 270 32 35" stroke="#C3CBE0" stroke-width="24"/>
-    <path d="m492 302 92 101" stroke="#161B3D" stroke-width="44" stroke-linecap="round"/><path d="m488 312 84 92" stroke="#48508A" stroke-width="8" stroke-linecap="round"/>
-    <circle cx="392" cy="196" r="112" fill="#161B3D"/>
-    <g clip-path="url(#lens)"><path d="M280 84h224v224H280z" fill="#F4F8FF"/><path d="M280 122h224M280 178h224M280 234h224M280 290h224M308 84v224M364 84v224M420 84v224M476 84v224" stroke="#C5D0F5" stroke-width="3"/>
-      <text x="392" y="240" text-anchor="middle" font-family="Kalam,Kaiti SC,cursive" font-weight="700" font-size="112" fill="#D9202E" >?</text></g>
-    <path d="M314 172q12-46 54-60" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-    <circle cx="392" cy="196" r="106" fill="none" stroke="#E4E9F7" stroke-width="7"/>
-    <g transform="rotate(24 90 470)"><path d="M-30 446h190v44H-30z" fill="#FFE14D"/><path d="M-30 474h190v16H-30z" fill="#E8BE1E"/><path d="m160 446 48 22-48 22Z" fill="#F7D3AE"/><path d="m190 460 18 8-18 8Z" fill="#161B3D"/></g>
+  <svg id="park" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="400" cy="120" r="46" fill="#FFE14D"/>
+    <g fill="#FFB98A"><path d="M598 92a20 20 0 0 1 36-14 26 26 0 0 1 48 8 17 17 0 0 1 2 34h-78a15 15 0 0 1-8-28Z"/><path d="M180 90a20 20 0 0 1 36-14 26 26 0 0 1 48 8 17 17 0 0 1 2 34h-78a15 15 0 0 1-8-28Z"/></g>
+    <path d="M0 380Q200 300 420 372T820 360T1200 340V460H0Z" fill="#E8611A"/>
+    <path d="M770 176 706 420M770 176l64 244" stroke="#161B3D" stroke-width="9"/>
+    <g id="wheel"><g stroke="#fff" stroke-width="4" fill="none"><path d="M770 176L882 176"/><path d="M770 176L849 255"/><path d="M770 176L770 288"/><path d="M770 176L691 255"/><path d="M770 176L658 176"/><path d="M770 176L691 97"/><path d="M770 176L770 64"/><path d="M770 176L849 97"/><circle cx="770" cy="176" r="112" stroke-width="8"/><circle cx="770" cy="176" r="64"/></g><g transform="translate(882 176)"><circle r="17" fill="#2338C4"/></g><g transform="translate(849 255)"><circle r="17" fill="#FFE14D"/></g><g transform="translate(770 288)"><circle r="17" fill="#D9202E"/></g><g transform="translate(691 255)"><circle r="17" fill="#fff"/></g><g transform="translate(658 176)"><circle r="17" fill="#2338C4"/></g><g transform="translate(691 97)"><circle r="17" fill="#FFE14D"/></g><g transform="translate(770 64)"><circle r="17" fill="#D9202E"/></g><g transform="translate(849 97)"><circle r="17" fill="#fff"/></g><circle cx="770" cy="176" r="14" fill="#161B3D"/></g>
+    <g stroke="#2338C4" stroke-width="6"><path d="M20 300V420"/><path d="M70 250V420"/><path d="M120 207V420"/><path d="M170 190V420"/><path d="M220 230V420"/><path d="M270 310V420"/><path d="M320 350V420"/><path d="M370 312V420"/><path d="M420 221V420"/><path d="M470 130V420"/><path d="M520 92V420"/><path d="M570 118V420"/><path d="M620 185V420"/><path d="M670 269V420"/><path d="M720 336V420"/><path d="M770 362V420"/><path d="M820 343V420"/><path d="M870 297V420"/><path d="M920 245V420"/><path d="M970 213V420"/><path d="M1020 218V420"/><path d="M1070 263V420"/><path d="M1120 318V420"/><path d="M1170 349V420"/></g>
+    <path d="M-20 329.1 L-10 323.2 L0 316.2 L10 308.3 L20 299.5 L30 290.1 L40 280.3 L50 270.1 L60 259.9 L70 249.7 L80 239.9 L90 230.5 L100 221.7 L110 213.8 L120 206.8 L130 200.9 L140 196.2 L150 192.8 L160 190.7 L170 190.0 L180 191.7 L190 196.9 L200 205.3 L210 216.5 L220 230.0 L230 245.3 L240 261.6 L250 278.4 L260 294.7 L270 310.0 L280 323.5 L290 334.7 L300 343.1 L310 348.3 L320 350.0 L330 348.4 L340 343.7 L350 335.9 L360 325.4 L370 312.2 L380 296.8 L390 279.6 L400 260.9 L410 241.2 L420 221.0 L430 200.8 L440 181.1 L450 162.4 L460 145.2 L470 129.8 L480 116.6 L490 106.1 L500 98.3 L510 93.6 L520 92.0 L530 93.1 L540 96.2 L550 101.5 L560 108.7 L570 117.8 L580 128.6 L590 140.9 L600 154.7 L610 169.5 L620 185.3 L630 201.7 L640 218.5 L650 235.5 L660 252.3 L670 268.7 L680 284.5 L690 299.3 L700 313.1 L710 325.4 L720 336.2 L730 345.3 L740 352.5 L750 357.8 L760 360.9 L770 362.0 L780 361.2 L790 358.9 L800 355.1 L810 349.9 L820 343.4 L830 335.8 L840 327.1 L850 317.6 L860 307.4 L870 296.8 L880 286.0 L890 275.2 L900 264.6 L910 254.4 L920 244.9 L930 236.2 L940 228.6 L950 222.1 L960 216.9 L970 213.1 L980 210.8 L990 210.0 L1000 211.0 L1010 213.8 L1020 218.4 L1030 224.8 L1040 232.6 L1050 241.7 L1060 251.9 L1070 262.8 L1080 274.2 L1090 285.8 L1100 297.2 L1110 308.1 L1120 318.3 L1130 327.4 L1140 335.2 L1150 341.6 L1160 346.2 L1170 349.0 L1180 350.0 L1190 349.3 L1200 347.1 L1210 343.5 L1220 338.6" fill="none" stroke="#161B3D" stroke-width="16"/><path d="M-20 329.1 L-10 323.2 L0 316.2 L10 308.3 L20 299.5 L30 290.1 L40 280.3 L50 270.1 L60 259.9 L70 249.7 L80 239.9 L90 230.5 L100 221.7 L110 213.8 L120 206.8 L130 200.9 L140 196.2 L150 192.8 L160 190.7 L170 190.0 L180 191.7 L190 196.9 L200 205.3 L210 216.5 L220 230.0 L230 245.3 L240 261.6 L250 278.4 L260 294.7 L270 310.0 L280 323.5 L290 334.7 L300 343.1 L310 348.3 L320 350.0 L330 348.4 L340 343.7 L350 335.9 L360 325.4 L370 312.2 L380 296.8 L390 279.6 L400 260.9 L410 241.2 L420 221.0 L430 200.8 L440 181.1 L450 162.4 L460 145.2 L470 129.8 L480 116.6 L490 106.1 L500 98.3 L510 93.6 L520 92.0 L530 93.1 L540 96.2 L550 101.5 L560 108.7 L570 117.8 L580 128.6 L590 140.9 L600 154.7 L610 169.5 L620 185.3 L630 201.7 L640 218.5 L650 235.5 L660 252.3 L670 268.7 L680 284.5 L690 299.3 L700 313.1 L710 325.4 L720 336.2 L730 345.3 L740 352.5 L750 357.8 L760 360.9 L770 362.0 L780 361.2 L790 358.9 L800 355.1 L810 349.9 L820 343.4 L830 335.8 L840 327.1 L850 317.6 L860 307.4 L870 296.8 L880 286.0 L890 275.2 L900 264.6 L910 254.4 L920 244.9 L930 236.2 L940 228.6 L950 222.1 L960 216.9 L970 213.1 L980 210.8 L990 210.0 L1000 211.0 L1010 213.8 L1020 218.4 L1030 224.8 L1040 232.6 L1050 241.7 L1060 251.9 L1070 262.8 L1080 274.2 L1090 285.8 L1100 297.2 L1110 308.1 L1120 318.3 L1130 327.4 L1140 335.2 L1150 341.6 L1160 346.2 L1170 349.0 L1180 350.0 L1190 349.3 L1200 347.1 L1210 343.5 L1220 338.6" fill="none" stroke="#fff" stroke-width="6"/>
+    <g id="train"></g>
+    <path d="M0 414H1200V460H0Z" fill="#161B3D"/>
+    <g><path d="M322 366h84v52h-84Z" fill="#fff"/><path d="M312 366l12-30h80l12 30Z" fill="#D9202E"/><path d="M338 366l6-30h14l-2 30ZM372 366l-2-30h14l6 30Z" fill="#fff"/><path d="M336 384h56v34h-56Z" fill="#2338C4"/><text x="364" y="407" text-anchor="middle" font-size="18" font-weight="700" fill="#FFE14D" font-family="PingFang SC,sans-serif">入口</text></g>
   </svg>
-</div></header>
+</header>
 
 <section class="band game"><div class="in">
-  <h2>来猜一道题</h2>
-  <p class="sub">先凭感觉选，再看为什么</p>
-  <div class="tabs" role="tablist" id="tabs"></div>
+  <h2>先猜，再投一球</h2>
+  <p class="sub">调好角度和力度，看球会不会按你想的飞</p>
   <div class="desk">
-    <div class="sheet"><p class="q" id="q"></p><ol class="steps" id="steps"></ol></div>
-    <div class="find" id="find" aria-live="polite"></div>
+    <div class="court"><svg viewBox="0 -90 700 470" role="img" aria-label="投篮场：左边是球，右边是篮筐">
+      <path d="M0 -90H700V380H0Z" fill="#BFE6FA"/>
+      <g fill="#fff"><path d="M70 20a20 20 0 0 1 36-14 26 26 0 0 1 48 8 17 17 0 0 1 2 34H78a15 15 0 0 1-8-28Z"/><path d="M330 -34a16 16 0 0 1 30-10 20 20 0 0 1 38 6 13 13 0 0 1 2 27h-62a12 12 0 0 1-8-23Z"/></g>
+      <path d="M0 -90H700V-62q-35 34-70 0-35 34-70 0-35 34-70 0-35 34-70 0-35 34-70 0-35 34-70 0-35 34-70 0-35 34-70 0-35 34-70 0-35 34-70 0Z" fill="#D9202E"/>
+      <path d="M0 340H700V380H0Z" fill="#FF7A2F"/>
+      <path d="M622 150V342" stroke="#161B3D" stroke-width="12"/><rect x="608" y="84" width="14" height="108" rx="4" fill="#fff" stroke="#161B3D" stroke-width="4"/>
+      <g transform="translate(34 226)"><path d="M14 114V76q0-20 24-20t24 20v38Z" fill="#2338C4"/><path d="M50 74 72 92" stroke="#F6C9A0" stroke-width="11" stroke-linecap="round"/><circle cx="38" cy="32" r="23" fill="#F6C9A0"/><path d="M14 32a24 24 0 0 1 48-2q-16-2-24-12-8 12-24 14Z" fill="#5A3218"/><circle cx="36" cy="35" r="2.8"/><circle cx="50" cy="35" r="2.8"/><path d="M38 44q6 5 11 0" fill="none" stroke="#161B3D" stroke-width="2.5" stroke-linecap="round"/></g>
+      <path id="old" fill="none" stroke="#2338C4" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity=".45"/>
+      <path id="aim" fill="none" stroke="#161B3D" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round"/>
+      <g id="ball"><circle r="15" fill="#F0813A" stroke="#161B3D" stroke-width="3"/><path d="M-15 0H15M0-15V15" stroke="#161B3D" stroke-width="2"/></g>
+      <path d="M522 182 536 236H584L598 182M540 184l10 52M560 184v52M580 184l-10 52M530 210h60" fill="none" stroke="#fff" stroke-width="3.5"/>
+      <path d="M520 180H608" stroke="#D9202E" stroke-width="8" stroke-linecap="round"/>
+    </svg></div>
+    <div class="panel">
+      <label class="ctl">角度<input type="range" id="ang" min="35" max="70" value="45"><output id="ao"></output></label>
+      <label class="ctl">力度<input type="range" id="pow" min="20" max="100" value="50"><output id="po"></output></label>
+      <button id="shoot">投出去</button>
+      <div class="find" id="find" aria-live="polite"></div>
+    </div>
   </div>
 </div></section>
 
 <section class="band"><div class="in">
-  <h2>重点练怎么想</h2>
+  <h2>三个项目，三种想法</h2>
   <p class="sub">不背套路，先弄懂为什么</p>
-  <div class="files">
-    <div class="file"><h3>小学数学思维</h3><ul><li>数感：先估一估，再动手算</li><li>画图：把题目变成看得见的图</li><li>规律：从几个例子里找出来</li></ul></div>
-    <div class="file" style="--c:var(--bl);--f:#fff"><h3>初中数学思维</h3><ul><li>抽象：用字母说清一类问题</li><li>变化：一个量动，另一个怎么动</li><li>推理：每一步都说得出理由</li></ul></div>
-    <div class="file" style="--c:var(--ye)"><h3>初中物理思维</h3><ul><li>观察：从身边的现象提问题</li><li>建模：先画图，留下关键的量</li><li>验证：算完想想合不合常理</li></ul></div>
+  <div class="rides">
+    <div class="ride" style="--c:var(--or);--k:#FFA56F"><svg viewBox="0 0 320 200" aria-hidden="true"><path d="M160 100 118 200M160 100l42 100" stroke="#161B3D" stroke-width="7"/><path d="M160 100L160 172" stroke="#fff" stroke-width="3"/><path d="M160 100L211 151" stroke="#fff" stroke-width="3"/><path d="M160 100L232 100" stroke="#fff" stroke-width="3"/><path d="M160 100L211 49" stroke="#fff" stroke-width="3"/><path d="M160 100L160 28" stroke="#fff" stroke-width="3"/><path d="M160 100L109 49" stroke="#fff" stroke-width="3"/><path d="M160 100L88 100" stroke="#fff" stroke-width="3"/><path d="M160 100L109 151" stroke="#fff" stroke-width="3"/><circle cx="160" cy="100" r="72" fill="none" stroke="#fff" stroke-width="6"/><circle cx="160" cy="172" r="15" fill="#FFE14D"/><text x="160" y="178" text-anchor="middle" font-size="17" font-weight="700" fill="#161B3D">1</text><circle cx="211" cy="151" r="15" fill="#FFE14D"/><text x="211" y="157" text-anchor="middle" font-size="17" font-weight="700" fill="#161B3D">2</text><circle cx="232" cy="100" r="15" fill="#FFE14D"/><text x="232" y="106" text-anchor="middle" font-size="17" font-weight="700" fill="#161B3D">3</text><circle cx="211" cy="49" r="15" fill="#FFE14D"/><text x="211" y="55" text-anchor="middle" font-size="17" font-weight="700" fill="#161B3D">4</text><circle cx="160" cy="28" r="15" fill="#FFE14D"/><text x="160" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#161B3D">5</text><circle cx="109" cy="49" r="15" fill="#FFE14D"/><text x="109" y="55" text-anchor="middle" font-size="17" font-weight="700" fill="#161B3D">6</text><circle cx="88" cy="100" r="15" fill="#FFE14D"/><text x="88" y="106" text-anchor="middle" font-size="17" font-weight="700" fill="#161B3D">7</text><circle cx="109" cy="151" r="15" fill="#FFE14D"/><text x="109" y="157" text-anchor="middle" font-size="17" font-weight="700" fill="#161B3D">8</text></svg><div>
+      <h3>摩天轮找规律</h3><p>小学数学思维：数一数、画一画，找出规律</p>
+      <p class="ask">8 个座舱依次到站，每分钟 1 个。第 1 分钟是 1 号，第 100 分钟是几号？</p>
+      <details><summary>想好了，看思路</summary><p>每 8 分钟转完一轮。100 ÷ 8 = 12 余 4，转完 12 轮再数 4 个，是 4 号。</p></details></div></div>
+    <div class="ride" style="--c:var(--bl);--f:#fff;--k:#7F90F2"><svg viewBox="0 0 320 200" aria-hidden="true"><g stroke="#161B3D" stroke-width="4"><path d="M20 128V200"/><path d="M55 73V200"/><path d="M90 46V200"/><path d="M125 73V200"/><path d="M160 128V200"/><path d="M195 161V200"/><path d="M230 142V200"/><path d="M265 88V200"/><path d="M300 48V200"/></g><path d="M-5 157 L0 153 L5 148 L10 142 L15 135 L20 128 L25 120 L30 112 L35 104 L40 96 L45 88 L50 80 L55 73 L60 66 L65 60 L70 55 L75 51 L80 48 L85 47 L90 46 L95 47 L100 48 L105 51 L110 55 L115 60 L120 66 L125 73 L130 80 L135 88 L140 96 L145 104 L150 112 L155 120 L160 128 L165 135 L170 142 L175 148 L180 153 L185 157 L190 160 L195 161 L200 162 L205 161 L210 160 L215 157 L220 153 L225 148 L230 142 L235 135 L240 128 L245 120 L250 112 L255 104 L260 96 L265 88 L270 80 L275 73 L280 66 L285 60 L290 55 L295 51 L300 48 L305 47 L310 46 L315 47 L320 48 L325 51" fill="none" stroke="#fff" stroke-width="8"/><g transform="translate(116 61) rotate(48) translate(0 -19) scale(.62)"><g transform="translate(0 -26)"><path d="M-17 42V30q0-12 17-12t17 12v12Z" fill="#fff"/><circle r="18" fill="#8D5A3A"/><path d="M-19 1a19 19 0 0 1 38-2q-12-1-19-9-7 9-19 11Z" fill="#17233F"/><circle cx="-5" cy="4" r="2.2" fill="#161B3D"/><circle cx="7" cy="4" r="2.2" fill="#161B3D"/><path d="M-4 10q5 4 9 0" fill="none" stroke="#161B3D" stroke-width="2" stroke-linecap="round"/></g><rect x="-26" y="-2" width="52" height="28" rx="8" fill="#D9202E"/></g><g transform="translate(148 109) rotate(59) translate(0 -19) scale(.62)"><g transform="translate(0 -26)"><path d="M-17 42V30q0-12 17-12t17 12v12Z" fill="#fff"/><circle r="18" fill="#FFD9B8"/><path d="M-19 1a19 19 0 0 1 38-2q-12-1-19-9-7 9-19 11Z" fill="#C9752D"/><circle cx="-5" cy="4" r="2.2" fill="#161B3D"/><circle cx="7" cy="4" r="2.2" fill="#161B3D"/><path d="M-4 10q5 4 9 0" fill="none" stroke="#161B3D" stroke-width="2" stroke-linecap="round"/></g><rect x="-26" y="-2" width="52" height="28" rx="8" fill="#FF7A2F"/></g></svg><div>
+      <h3>过山车看变化</h3><p>初中数学思维：一个量在变，另一个跟着怎么变</p>
+      <p class="ask">把“高度随时间的变化”画成图，和轨道的形状一样吗？</p>
+      <details><summary>想好了，看思路</summary><p>不一样。车在高处慢、低处快，待在高处的时间更长。图上的山顶会变宽，谷底会变窄。</p></details></div></div>
+    <div class="ride" style="--c:var(--ye);--k:#BFE6FA"><svg viewBox="0 0 320 200" aria-hidden="true"><path d="M0 180H320V200H0Z" fill="#2F9E4B"/><path d="M160 134 134 182H186Z" fill="#D9202E"/><path d="M30 132H290" stroke="#161B3D" stroke-width="10" stroke-linecap="round"/><g transform="translate(220 127) scale(1.35) translate(0 -42)"><g transform="translate(0 0)"><path d="M-17 42V30q0-12 17-12t17 12v12Z" fill="#2338C4"/><circle r="18" fill="#F6C9A0"/><path d="M-19 1a19 19 0 0 1 38-2q-12-1-19-9-7 9-19 11Z" fill="#5A3218"/><circle cx="-5" cy="4" r="2.2" fill="#161B3D"/><circle cx="7" cy="4" r="2.2" fill="#161B3D"/><path d="M-4 10q5 4 9 0" fill="none" stroke="#161B3D" stroke-width="2" stroke-linecap="round"/></g></g><g transform="translate(40 127) scale(.95) translate(0 -42)"><g transform="translate(0 0)"><path d="M-17 42V30q0-12 17-12t17 12v12Z" fill="#FF7A2F"/><circle r="18" fill="#FFD9B8"/><path d="M-19 1a19 19 0 0 1 38-2q-12-1-19-9-7 9-19 11Z" fill="#C9752D"/><circle cx="-5" cy="4" r="2.2" fill="#161B3D"/><circle cx="7" cy="4" r="2.2" fill="#161B3D"/><path d="M-4 10q5 4 9 0" fill="none" stroke="#161B3D" stroke-width="2" stroke-linecap="round"/></g></g></svg><div>
+      <h3>跷跷板试平衡</h3><p>初中物理思维：从现象里找出关键的量</p>
+      <p class="ask">哥哥 40 公斤，妹妹 20 公斤，怎么坐才能平？</p>
+      <details><summary>想好了，看思路</summary><p>妹妹轻一半，就坐到两倍远。哥哥离中间 1 米，妹妹离中间 2 米，两边正好平。</p></details></div></div>
   </div>
 </div></section>
 
 <section class="band proof"><div class="in">
-  <h2>一节课怎么上</h2>
+  <h2>一节课的游园路线</h2>
   <p class="sub">从一个问题开始，到自己讲明白</p>
-  <ol class="way"><li><b>先猜一猜</b>说出直觉，猜得不对也没关系</li><li><b>动手算</b>画图、列式或做个小实验</li><li><b>讲出道理</b>用自己的话讲给老师听</li></ol>
+  <ol class="way"><li><svg viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="36" fill="#fff" stroke="#161B3D" stroke-width="5"/><text x="39" y="56" text-anchor="middle" font-family="Kalam,sans-serif" font-weight="700" font-size="50" fill="#D9202E">?</text></svg><b>第一站 先猜一猜</b>说出直觉，猜得不对也没关系</li><li><svg viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="36" fill="#FF7A2F" stroke="#161B3D" stroke-width="5"/><path d="m24 54 4-14 22-22 10 10-22 22Z" fill="#fff" stroke="#161B3D" stroke-width="4" stroke-linejoin="round"/></svg><b>第二站 动手算</b>画图、列式或做个小实验</li><li><svg viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="36" fill="#2338C4" stroke="#161B3D" stroke-width="5"/><path d="M20 24h38v24H40l-10 10V48H20Z" fill="#fff" stroke="#161B3D" stroke-width="4" stroke-linejoin="round"/></svg><b>第三站 讲出道理</b>用自己的话讲给老师听</li></ol>
   <p class="note">课间想玩一玩，可以在微信搜小程序<b>「打卡熊熊」</b>，免费、不用登录。</p>
 </div></section>
 
@@ -180,12 +202,12 @@ footer{padding:20px;text-align:center;font-size:13px}
 </div></section>
 
 <section class="band"><div class="in">
-  <h2>收费</h2>
+  <h2>门票</h2>
   <p class="sub">可以先约一节体验课，合适再继续</p>
-  <table class="fee">
-    <tr><td>体验课<small>60 分钟</small></td><td><strong>100</strong> 元</td></tr>
-    <tr><td>正式课和学期套餐<small>按年级、科目和班型定</small></td><td><a href="#contact"><b>加微信咨询</b></a></td></tr>
-  </table>
+  <div class="fees">
+    <div class="pass" style="--c:#D9202E"><div><h3>体验课</h3><p>60 分钟，先来玩一次</p></div><div><p><strong>100</strong>元</p></div></div>
+    <div class="pass" style="--c:#2338C4"><div><h3>正式课和学期套餐</h3><p>按年级、科目和班型定</p></div><div><a href="#contact">加微信<br>咨询</a></div></div>
+  </div>
 </div></section>
 
 <section class="band code"><div class="in"><div><h3>也教少儿编程和 AI 探索</h3><p>Scratch、micro:bit、训练 AI 模型</p></div><a href="index.html">看编程课</a></div></section>
@@ -207,26 +229,50 @@ footer{padding:20px;text-align:center;font-size:13px}
 <script>
 {
 const $=id=>document.getElementById(id);
-// ok：正确选项下标
-const C=[
- {n:'小学数学',q:'20 米篱笆围一块长方形菜地，怎么围面积最大？',s:['长 9 米，宽 1 米','长 7 米，宽 3 米','长 5 米，宽 5 米'],ok:2,
-  why:'一圈都是 20 米，面积却是 9、21、25 平方米。长和宽越接近，面积越大。',next:'如果一边靠墙，不用围篱笆，还是正方形最大吗？'},
- {n:'初中数学',q:'一张纸对折 10 次，一共有多少层？',s:['20 层','100 层','1024 层'],ok:2,
-  why:'每折一次，层数翻一倍：2、4、8、16……折 10 次就是 2 连乘 10 次，等于 1024。',next:'一张纸厚 0.1 毫米，折 10 次后有多厚？'},
- {n:'初中物理',q:'铁球和揉紧的纸团，从一人高同时松手，谁先落地？',s:['铁球先落地','几乎同时落地','纸团先落地'],ok:1,
-  why:'重的不会明显落得更快。高度不大时，空气阻力对两者影响都很小，所以几乎同时落地。',next:'把纸团展开成一张纸再试，为什么就慢了？'}];
-let c=1;
-const say=(big,p)=>$('find').innerHTML=`<p class="big">${big}</p><p>${p}</p>`;
-const load=i=>{c=i;const k=C[i];
- $('tabs').innerHTML=C.map((x,j)=>`<button role="tab" aria-selected="${j===i}" data-i="${j}">${x.n}</button>`).join('');
- $('q').textContent=k.q;
- $('steps').innerHTML=k.s.map((t,j)=>`<li><button data-j="${j}">${t}</button></li>`).join('');
- say('你猜是哪个？','没有标准的猜法，先选一个再说。')};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){load(+b.dataset.i);$('tabs').children[c].focus()}};
-$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const j=+b.dataset.j,k=C[c];
- [...$('steps').querySelectorAll('button')].forEach((x,i)=>x.className=i===k.ok?'hit':'ok');
- $('find').innerHTML=`<p class="big">${j===k.ok?'直觉很准！':'和直觉不一样吧？'}</p><dl><div><dt>为什么</dt><dd>${k.why}</dd></div><div><dt>再想一步</dt><dd>${k.next}</dd></div></dl>`};
-load(1);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 过山车：轨道和首图同一组控制点，车速按能量守恒算，低处快、高处慢
+{
+const P=[[-260, 150], [-60, 340], [170, 190], [320, 350], [520, 92], [770, 362], [990, 210], [1180, 350], [1420, 180]],park=$('park');
+const Y=x=>{for(let i=1;i<P.length;i++)if(x<=P[i][0]){const [a,p]=P[i-1],[b,q]=P[i];return p+(q-p)*(1-Math.cos(Math.PI*(x-a)/(b-a)))/2}return 200};
+const F=[['#F6C9A0','#5A3218','#FFE14D'],['#8D5A3A','#17233F','#D9202E'],['#FFD9B8','#C9752D','#2338C4']];
+$('train').innerHTML=F.map(([k,h,c])=>`<g><circle cy="-46" r="17" fill="${k}"/><path d="M-18-45a18 18 0 0 1 36-2q-11-1-18-9-7 9-18 11Z" fill="${h}"/><circle cx="-3" cy="-43" r="2.2" fill="#161B3D"/><circle cx="8" cy="-43" r="2.2" fill="#161B3D"/><path d="M-1-37q4 4 8 0" fill="none" stroke="#161B3D" stroke-width="2" stroke-linecap="round"/><path d="M-14-28-26-52M14-28 27-52" stroke="${k}" stroke-width="7" stroke-linecap="round"/><path d="M-29-32H29v14q0 10-10 10H-19q-10 0-10-10Z" fill="${c}" stroke="#161B3D" stroke-width="4"/><circle cx="-15" cy="-6" r="6" fill="#161B3D"/><circle cx="15" cy="-6" r="6" fill="#161B3D"/></g>`).join('');
+const cars=[...$('train').children];
+const back=(x,d)=>{while(d>0){const t=(Y(x+1)-Y(x-1))/2,q=Math.hypot(1,t);x-=2/q;d-=2}return x};
+const put=x=>cars.forEach((c,i)=>{const u=back(x,i*66),t=(Y(u+1)-Y(u-1))/2;c.setAttribute('transform',`translate(${u} ${Y(u)}) rotate(${Math.atan(t)*180/Math.PI})`)});
+let x=668,last=0,run=true;put(x);
+if(!still){
+ new IntersectionObserver(e=>{run=e[0].isIntersecting;last=0;if(run)requestAnimationFrame(step)}).observe(park);
+ let id=0;
+ const step=t=>{if(!run)return;cancelAnimationFrame(id);
+  if(last){const dt=Math.min(.04,(t-last)/1000),w=Math.min(1200,park.clientWidth/park.clientHeight*460),k=(Y(x+1)-Y(x-1))/2;
+   x+=Math.sqrt(2*420*(Y(x)-60))*dt/Math.hypot(1,k);if(x>600+w/2+190)x=600-w/2-40;put(x)}
+  last=t;id=requestAnimationFrame(step)};
+}
+}
+// 投篮：匀速向右 + 重力向下，不计空气阻力
+const G=900,X0=112,Y0=300,HX=560,HY=180,R=40,B=15;
+const sim=(a,p)=>{const v=460+4.4*p,t=a*Math.PI/180;let x=X0,y=Y0,vx=v*Math.cos(t),vy=-v*Math.sin(t),dt=1/240;const o={pts:[[x,y]],r:''};
+ for(let i=0;i<1500;i++){const py=y,px=x;x+=vx*dt;y+=vy*dt+G*dt*dt/2;vy+=G*dt;
+  if(px<=608-B&&x>608-B&&y>84-B&&y<192+B&&vx>0){x=608-B;vx*=-.45;o.bank=1}
+  if(py<HY&&y>=HY&&vy>0&&!o.r){const d=x-HX,e=Math.atan2(vy,Math.abs(vx));o.e=Math.round(e*180/Math.PI);o.w=Math.round(Math.sin(e)*100);
+   if(Math.abs(d)<=R-B/Math.sin(e)){o.r='in';vx=0;x=HX+d*.4;vy*=.4}
+   else if(Math.abs(d)<R+B){o.r='rim';vy*=-.4;vx=d<0?-90:60;y=HY-1}
+   else o.r=d<0?'short':'far'}
+  o.pts.push([x,y]);if(y>340-B)break;if(x>760)break}
+ if(!o.r)o.r=x>HX?'far':'low';return o};
+const line=q=>'M'+q.filter((_,i)=>i%6===0).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+const ball=q=>$('ball').setAttribute('transform',`translate(${q[0]} ${q[1]})`);
+const aim=()=>{const a=+$('ang').value,p=+$('pow').value,o=sim(a,p);$('ao').textContent=a+'°';$('po').textContent=p;
+ $('aim').setAttribute('d',line(o.pts.slice(0,130)));ball([X0,Y0])};
+const T={low:['没够到篮筐','再加点力度，或者把角度抬高一点。'],short:['短了一点','力度加一点再试，角度先别动。'],far:['投远了','力度减一点再试，角度先别动。'],rim:['碰到篮筐了！','就差一点。微调力度，或者把角度抬高再试。']};
+const tell=o=>$('find').innerHTML=o.r==='in'?`<p class="big">${o.bank?'打板进了！':'进了！'}</p><dl><div><dt>为什么</dt><dd>球以约 ${o.e}° 落向篮筐，从球的方向看，筐口只有正上方看时的 ${o.w}% 宽。落得越陡，筐口越宽。</dd></div><div><dt>再想一步</dt><dd>换一个角度，还想投进，力度要往哪边调？</dd></div></dl>`
+ :`<p class="big">${T[o.r][0]}</p><p>${T[o.r][1]}</p>`;
+$('ang').oninput=$('pow').oninput=aim;
+$('shoot').onclick=()=>{const o=sim(+$('ang').value,+$('pow').value),b=$('shoot'),end=()=>{$('old').setAttribute('d',line(o.pts));tell(o);b.disabled=$('ang').disabled=$('pow').disabled=false};
+ if(still){ball(o.pts[o.pts.length-1]);return end()}
+ b.disabled=$('ang').disabled=$('pow').disabled=true;$('aim').setAttribute('d','');let t0=0;
+ const go=t=>{t0=t0||t;const i=Math.floor((t-t0)*.24);if(i>=o.pts.length){ball(o.pts[o.pts.length-1]);return end()}ball(o.pts[i]);requestAnimationFrame(go)};requestAnimationFrame(go)};
+aim();$('find').innerHTML='<p class="big">你猜多少度最好进？</p><p>虚线只画出前半段，后半段靠你想。</p>';
 $('copy').onclick=async()=>{const t=$('wx').textContent;let ok=false;
  try{await navigator.clipboard.writeText(t);ok=true}catch{
   const i=document.createElement('textarea');i.value=t;i.style.cssText='position:fixed;opacity:0';document.body.append(i);i.select();ok=document.execCommand('copy');i.remove()}
