@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#62C6F2">
+<title>Live English 英语课</title>
+<meta name="description" content="幼儿启蒙、小初高、专升本、KET / PET 英语。校内同步加英语原版教学，一对一或同水平班课，可上门。">
+<link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=Lilita+One&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--sky:#62C6F2;--bus:#FFC629;--red:#E2352B;--ink:#17233F;--sign:#0A6B45;--road:#3B4256;
+  --en:"Lilita One","Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+svg,img{display:block;max-width:100%}
+.band{padding:clamp(44px,6vw,84px) max(5vw,20px)}
+.in{max-width:1080px;margin:auto}
+h1,h2,.en{font-family:var(--en);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(42px,8vw,84px);line-height:1}
+h2{font-size:clamp(34px,5vw,52px);line-height:1.05}
+h3{font-size:20px;line-height:1.35}
+.zh{font-size:clamp(17px,2vw,20px);font-weight:600;margin:8px 0 26px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.hero{background:var(--sky);position:relative;overflow:hidden}
+.hero .txt{padding:max(34px,env(safe-area-inset-top,0px)) max(5vw,20px) 0;position:relative;z-index:1}
+.hero .lead{font-size:clamp(18px,2.2vw,23px);font-weight:700;margin-top:16px;line-height:1.45}
+.hero .facts{margin-top:6px;font-size:16px;font-weight:500}
+.scene{position:relative;height:clamp(330px,40vw,500px);margin-top:-26px}
+.scene .bg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.bus{position:absolute;bottom:5%;right:-14px;width:clamp(500px,64vw,820px);max-width:none;animation:drive 1.5s cubic-bezier(.2,.75,.3,1) both}
+@keyframes drive{from{transform:translateX(-45%)}to{transform:none}}
+@media(min-width:760px){.bus{right:12%}}
+
+.live{background:var(--bus)}
+.table{display:grid;gap:18px}
+.room{border-radius:22px;overflow:hidden;background:#fff}
+.room svg{width:100%;height:auto}
+.room g[data-w]{cursor:pointer}
+.room .halo{opacity:0;fill:#fff;fill-opacity:.28;stroke:#fff;stroke-width:6}
+.room .on .halo{opacity:1}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.words button{background:#fff;border-radius:99px;padding:9px 17px;min-height:44px;font-family:var(--en);font-size:18px}
+.words button[aria-pressed=true]{background:var(--ink);color:#fff}
+.say{background:#fff;border-radius:22px;padding:20px 22px;margin-top:14px}
+.say small{display:block;font-size:14px;font-weight:600}
+.say .w{font-size:18px;margin-bottom:12px}
+.say .s{font-family:var(--en);font-size:clamp(27px,3.4vw,36px);line-height:1.12;color:var(--red);margin:2px 0 6px}
+.say .hear{margin-top:14px;background:var(--red);color:#fff;font-weight:700;border-radius:99px;padding:0 20px;min-height:44px}
+@media(min-width:820px){.table{grid-template-columns:1.25fr 1fr;align-items:center}.say{min-height:250px}}
+
+.route{list-style:none;position:relative;display:grid;gap:26px;padding-left:66px}
+.route::before{content:"";position:absolute;left:0;top:-6px;bottom:-6px;width:44px;border-radius:22px;
+  background:repeating-linear-gradient(var(--bus) 0 14px,transparent 14px 28px) center/4px 100% no-repeat,var(--road)}
+.route li{position:relative}
+.route li::before{content:"";position:absolute;left:-60px;top:0;width:32px;height:32px;border-radius:50%;background:var(--c);border:5px solid #fff}
+.route p{font-size:16px}
+@media(min-width:900px){
+  .route{grid-template-columns:repeat(5,1fr);padding:68px 0 0;gap:22px}
+  .route::before{left:0;right:0;top:0;bottom:auto;width:auto;height:44px;background:repeating-linear-gradient(90deg,var(--bus) 0 14px,transparent 14px 28px) center/100% 4px no-repeat,var(--road)}
+  .route li::before{left:0;top:-62px}
+}
+.exam{display:grid;gap:16px;margin-top:40px}
+.pass{display:flex;border-radius:18px;color:#fff;background:var(--c);
+  -webkit-mask:radial-gradient(circle 11px at 118px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 118px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 11px at 118px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 118px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.pass .en{flex:0 0 118px;display:grid;place-items:center;font-size:40px;border-right:3px dashed #ffffff90}
+.pass div{padding:20px}
+@media(min-width:720px){.exam{grid-template-columns:1fr 1fr}}
+
+.books{background:var(--red)}
+.books h2,.books .zh{color:#fff}
+.open{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:14px;position:relative;box-shadow:0 0 0 9px var(--ink)}
+.page{padding:clamp(20px,4vw,46px) clamp(16px,4vw,46px)}
+.page:first-child{background:linear-gradient(90deg,#fff 82%,#dde1ea);border-radius:14px 0 0 14px}
+.page:last-child{background:linear-gradient(270deg,#fff 82%,#dde1ea);border-radius:0 14px 14px 0}
+.page .en{font-size:clamp(23px,4vw,40px);line-height:1.05;margin-bottom:4px}
+.page ul{list-style:none;margin-top:14px}
+.page li{padding:9px 0;border-top:2px solid #e3e7ef;line-height:1.45}
+
+.two{display:grid;gap:34px}
+.seats{display:flex;align-items:flex-end;gap:7px;height:84px;margin-bottom:14px}
+.seats svg{height:100%;width:auto}
+.two h3{font-size:24px}
+@media(min-width:720px){.two{grid-template-columns:1fr 1fr;gap:56px}}
+
+.me{background:var(--ink);color:#fff}
+.me .in{display:grid;gap:26px}
+.six{font-family:var(--en);font-size:clamp(150px,26vw,270px);line-height:.8;color:var(--bus)}
+.six span{display:block;font-size:28px;line-height:1.2;margin-top:16px;color:#fff}
+.me ul{list-style:none}
+.me li{padding:16px 0;border-top:2px solid #ffffff38}
+.me li b{display:block;font-size:20px}
+@media(min-width:760px){.me .in{grid-template-columns:auto 1fr;gap:80px;align-items:center}}
+
+.where{background:var(--sky);overflow:hidden;padding-bottom:0}
+.post{position:relative;display:grid;gap:12px;justify-items:center;padding-bottom:64px;max-width:460px;margin:auto}
+.post::before{content:"";position:absolute;top:-10px;bottom:0;left:50%;width:14px;margin-left:-7px;background:linear-gradient(90deg,#8b95a8,#d9dfe9 45%,#79839a);border-radius:7px 7px 0 0}
+.post span{position:relative;width:84%;background:var(--sign);color:#fff;border-radius:9px;padding:11px 16px;text-align:center;font-size:21px;font-weight:700;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff}
+.post span:nth-child(odd){transform:translateX(-8%)}
+.post span:nth-child(even){transform:translateX(8%)}
+.post .st{background:var(--bus);color:var(--ink);box-shadow:inset 0 0 0 3px var(--bus),inset 0 0 0 5px var(--ink)}
+.grass{height:44px;background:#5DB84B;margin:0 calc(-1*max(5vw,20px))}
+
+.hi{background:var(--bus)}
+.hi .in{display:grid;gap:30px;justify-items:center}
+.stop{width:min(300px,78vw);aspect-ratio:1;background:#fff;display:grid;place-items:center;clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%)}
+.stop h2{width:94%;height:94%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;font-size:clamp(58px,17vw,74px);line-height:.95;clip-path:inherit}
+.stop h2 small{display:block;font-size:.4em;margin-top:8px}
+.talk{width:100%;max-width:520px}
+.talk ol{padding-left:1.3em;margin:8px 0 22px}
+.qr{background:#fff;border-radius:22px;padding:18px;text-align:center}
+.qr img{width:min(260px,100%);height:auto;margin:auto}
+.tel{display:block;margin-top:18px;font-size:18px;font-weight:700}
+@media(min-width:820px){.hi .in{grid-template-columns:1fr 1fr;align-items:center}}
+footer{padding:20px;text-align:center;font-size:13px}
+
+.bar{position:fixed;inset:auto 0 0;z-index:9;background:#fff;display:flex;justify-content:center;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 14px #17233f26}
+.bar a{flex:1;max-width:260px;min-height:50px;display:grid;place-items:center;border-radius:99px;font-weight:700;font-size:17px;text-decoration:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.bar a:last-child{flex:1.5;background:var(--red);color:#fff;box-shadow:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bus{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="txt"><div class="in">
+    <h1 lang="en">Don’t just learn English. <span style="display:block">Live English.</span></h1>
+    <p class="lead">幼儿启蒙、小初高、专升本、KET / PET</p>
+    <p class="facts">6 年教学经验，校内同步 + 英语原版教学</p>
+  </div></div>
+  <div class="scene" aria-hidden="true">
+    <svg class="bg" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice">
+      <g fill="#fff"><path d="M150 150a34 34 0 0 1 62-20 27 27 0 0 1 46 20 21 21 0 0 1 0 42H152a21 21 0 0 1-2-42Z" opacity=".9"/><path d="M720 96a30 30 0 0 1 56-16 24 24 0 0 1 40 17 18 18 0 0 1 0 36h-94a18 18 0 0 1-2-37Z"/></g>
+      <path d="M0 300C180 210 330 250 480 280S800 190 960 230s180 40 240 20v210H0Z" fill="#A6DB7A"/>
+      <path d="M0 345c200-60 420-30 620-20s400-50 580-10v145H0Z" fill="#5DB84B"/>
+      <g><path d="M835 205h120v125H835z" fill="#fff"/><path d="M915 205h40v125h-40z" fill="#DCE6F2"/><path d="m820 210 75-62 75 62Z" fill="#E2352B"/><path d="M852 232h28v30h-28z" fill="#62C6F2"/><path d="M880 282h28v48h-28z" fill="#17233F"/></g>
+      <g><path d="M250 232h110v105H250z" fill="#FFE27A"/><path d="M325 232h35v105h-35z" fill="#F2C23C"/><path d="m236 237 69-54 69 54Z" fill="#2C62B8"/><path d="M268 256h26v28h-26z" fill="#fff"/></g>
+      <g fill="#2F8A3E"><circle cx="455" cy="262" r="40"/><circle cx="1040" cy="250" r="48"/><circle cx="700" cy="275" r="32"/></g>
+      <path d="M449 290h12v52h-12zM1033 285h14v55h-14zM695 298h10v40h-10z" fill="#7A4B2A"/>
+      <path d="M0 372h1200v88H0Z" fill="#3B4256"/><path d="M0 366h1200v10H0Z" fill="#D5DAE4"/>
+      <path d="M0 436h1200" stroke="#FFC629" stroke-width="7" stroke-dasharray="54 38"/>
+    </svg>
+    <svg class="bus" viewBox="0 0 860 370">
+      <ellipse cx="430" cy="350" rx="410" ry="13" fill="#17233F" opacity=".35"/>
+      <path d="M30 82q0-46 46-46h540q38 0 46 38l22 96 104 14q38 6 38 44v84H30Z" fill="#FFC629"/>
+      <path d="M30 250h796v62H30Z" fill="#EFA910"/>
+      <path d="M76 36h540q24 0 36 16H42q10-16 34-16Z" fill="#FFE07A"/>
+      <path d="M30 206h656M30 236h796M30 276h796" stroke="#17233F" stroke-width="7"/>
+      <g id="wins"></g>
+      <path d="M590 92h44q14 0 17 13l17 76q2 9-7 9h-71Z" fill="#C9EEFF"/><path d="m606 92-16 40v-40Z" fill="#fff"/>
+      <path d="M520 92h54v206h-54z" fill="#17233F"/><path d="M526 98h19v110h-19zM549 98h19v110h-19z" fill="#C9EEFF"/><path d="M526 216h19v76h-19zM549 216h19v76h-19z" fill="#FFC629"/>
+      <text x="335" y="79" text-anchor="middle" font-family="Lilita One,Arial Rounded MT Bold,sans-serif" font-size="33" letter-spacing="3" fill="#17233F">SCHOOL BUS</text>
+      <text x="345" y="266" text-anchor="middle" font-family="Lilita One,Arial Rounded MT Bold,sans-serif" font-size="25" letter-spacing="1" fill="#17233F">BINGO ENGLISH</text>
+      <path d="M470 212h22l15 15v22l-15 15h-22l-15-15v-22Z" fill="#E2352B" stroke="#fff" stroke-width="4"/><text x="481" y="244" text-anchor="middle" font-size="15" font-weight="800" font-family="Arial,sans-serif" fill="#fff">STOP</text>
+      <circle cx="806" cy="226" r="14" fill="#fff" stroke="#17233F" stroke-width="5"/>
+      <path d="M752 294h92q8 0 8 8v12q0 8-8 8h-92Z" fill="#17233F"/><path d="M14 294h50v28H22q-8 0-8-8Z" fill="#17233F"/>
+      <circle cx="60" cy="58" r="9" fill="#E2352B"/><circle cx="634" cy="58" r="9" fill="#E2352B"/>
+      <g id="whl"></g>
+    </svg>
+  </div>
+</header>
+
+<section class="band live"><div class="in">
+  <h2 lang="en">Say it like you live it.</h2>
+  <p class="zh">点一点早餐桌，看一个单词怎么变成一句真会说的话</p>
+  <div class="table">
+    <div class="room">
+      <svg viewBox="0 0 720 470" aria-hidden="true">
+        <path d="M0 0h720v330H0Z" fill="#8ED8C6"/><path d="M0 330h720v140H0Z" fill="#E98B4A"/><path d="M0 330h720v16H0Z" fill="#F7AE74"/>
+        <g data-w="rain"><rect class="halo" x="28" y="22" width="224" height="204" rx="18" fill="#fff"/>
+          <path d="M42 36h196v176H42z" fill="#fff"/><path d="M54 48h172v152H54z" fill="#5B8FC7"/><path d="M54 160c50-26 110-20 172-4v44H54Z" fill="#3E9A56"/>
+          <path d="M92 104a22 22 0 0 1 40-13 18 18 0 0 1 31 13 14 14 0 0 1 0 27H94a14 14 0 0 1-2-27Z" fill="#E8EEF7"/>
+          <path d="m96 142-8 20m34-20-8 20m34-20-8 20m34-20-8 20m30-74-8 20m22 6-8 20M76 70l-8 20" stroke="#D8F0FF" stroke-width="5" stroke-linecap="round"/><path d="M136 48h8v152h-8z" fill="#fff"/></g>
+        <g data-w="backpack"><rect class="halo" x="520" y="84" width="182" height="254" rx="26" fill="#fff"/>
+          <path d="M582 124v-10q0-18 28-18t28 18v10" fill="none" stroke="#17233F" stroke-width="10"/>
+          <path d="M538 180q0-62 62-62h22q62 0 62 62v132q0 16-16 16H554q-16 0-16-16Z" fill="#E2352B"/><path d="M640 120q44 8 44 60v132q0 16-16 16h-28Z" fill="#B8221B"/>
+          <path d="M560 234h102v72q0 10-10 10h-82q-10 0-10-10Z" fill="#FFC629"/><path d="M560 252h102" stroke="#17233F" stroke-width="5"/><path d="M570 166h82" stroke="#17233F" stroke-width="6" stroke-linecap="round"/></g>
+        <g data-w="dog"><rect class="halo" x="286" y="104" width="196" height="226" rx="30" fill="#fff"/>
+          <path d="M318 330q-4-84 66-84t66 84Z" fill="#A9663A"/><path d="M352 330q0-50 32-50t32 50Z" fill="#fff"/>
+          <ellipse cx="384" cy="190" rx="60" ry="66" fill="#C57F4B"/>
+          <path d="M330 142q-34-4-32 48 2 32 20 32 18-4 20-58ZM438 142q34-4 32 48-2 32-20 32-18-4-20-58Z" fill="#7A4223"/>
+          <ellipse cx="384" cy="222" rx="33" ry="27" fill="#fff"/><ellipse cx="384" cy="207" rx="13" ry="9" fill="#17233F"/><path d="M372 232q12 12 24 0v12q-2 13-12 13t-12-13Z" fill="#F0647A"/>
+          <circle cx="360" cy="180" r="8" fill="#17233F"/><circle cx="408" cy="180" r="8" fill="#17233F"/><circle cx="363" cy="177" r="2.6" fill="#fff"/><circle cx="411" cy="177" r="2.6" fill="#fff"/></g>
+        <path d="M0 346h720v16H0Z" fill="#C96E32" opacity=".45"/>
+        <g data-w="pancake"><rect class="halo" x="212" y="318" width="272" height="142" rx="30" fill="#fff"/>
+          <ellipse cx="348" cy="432" rx="122" ry="20" fill="#2C62B8"/><ellipse cx="348" cy="426" rx="108" ry="15" fill="#DCEBFF"/>
+          <g fill="#F3C173" stroke="#B9702B" stroke-width="5"><rect x="262" y="400" width="172" height="24" rx="12"/><rect x="268" y="378" width="164" height="24" rx="12"/><rect x="262" y="356" width="172" height="24" rx="12"/></g>
+          <path d="M276 354q72-18 146 0 6 10-6 12-10 0-10 16t-10 16-10-20-14-10-12 24-13 18-13-24-16-14-14 10-12 8-6-20-18-4q-6-6 8-12Z" fill="#8A3F12"/><path d="m328 338 34-6 14 13-34 8Z" fill="#FFF1A8"/><path d="m342 353 34-8v11l-34 8Z" fill="#F2D65A"/></g>
+        <g data-w="milk"><rect class="halo" x="42" y="236" width="146" height="224" rx="26" fill="#fff"/>
+          <path d="M66 310h76v132H66z" fill="#fff"/><path d="M142 310l26-12v128l-26 16Z" fill="#C9D6E8"/><path d="m66 310 18-36h70l-12 36Z" fill="#2C62B8"/><path d="m154 274 14 24-26 12Z" fill="#1D4687"/><path d="M84 254h70v20H84z" fill="#4C86DC"/>
+          <path d="M66 356h76v46H66z" fill="#2C62B8"/><path d="m142 356 26-14v46l-26 14Z" fill="#1D4687"/><text x="104" y="388" text-anchor="middle" font-family="Lilita One,Arial Rounded MT Bold,sans-serif" font-size="25" fill="#fff">MILK</text></g>
+      </svg>
+    </div>
+    <div>
+      <div class="words" id="words"></div>
+      <div class="say" aria-live="polite">
+        <small>课本里学</small><p class="w" id="w"></p>
+        <small>生活里说</small><p class="s" id="s" lang="en"></p><p id="z"></p>
+        <button class="hear" id="hear" hidden>听一听</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2 lang="en">Hop on at your stop.</h2>
+  <p class="zh">现在是什么阶段，就从哪一站上车</p>
+  <ol class="route">
+    <li style="--c:#E2352B"><h3>幼儿启蒙</h3><p>儿歌、绘本、动作游戏，先听懂，再敢开口</p></li>
+    <li style="--c:#F07F1E"><h3>小学</h3><p>自然拼读和分级阅读，配合校内单元进度</p></li>
+    <li style="--c:#2F9E4B"><h3>初中</h3><p>理清语法，把阅读和写作练扎实</p></li>
+    <li style="--c:#2C7BD6"><h3>高中</h3><p>词汇、长难句、写作，按当前分数定重点</p></li>
+    <li style="--c:#8A4FC4"><h3>专升本</h3><p>补上词汇和语法基础，按考试题型练习</p></li>
+  </ol>
+  <div class="exam">
+    <div class="pass" style="--c:#1F63B5"><span class="en">KET</span><div><h3>剑桥 A2 Key</h3><p>听说读写一起备考，把学过的英语用出来</p></div></div>
+    <div class="pass" style="--c:#C42A21"><span class="en">PET</span><div><h3>剑桥 B1 Preliminary</h3><p>读得更长、写得更完整、说得更有内容</p></div></div>
+  </div>
+</div></section>
+
+<section class="band books"><div class="in">
+  <h2 lang="en">Two books, one backpack.</h2>
+  <p class="zh">校内课本跟得上，英语原版也读得进去</p>
+  <div class="open">
+    <div class="page"><p class="en" lang="en">School book</p><b>衔接校内</b><ul><li>跟着学校进度走</li><li>课本重点讲透</li><li>错题找到原因</li></ul></div>
+    <div class="page"><p class="en" lang="en">Story book</p><b>英语原版</b><ul><li>读原汁原味的故事</li><li>在情境里学表达</li><li>边读边聊，开口说</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2 lang="en">Solo or squad?</h2>
+  <p class="zh">两种上课方式，按学生情况选</p>
+  <div class="two">
+    <div><div class="seats" id="solo" aria-hidden="true"></div><h3>一对一</h3><p>针对性课程。哪里薄弱先补哪里，内容和进度只跟一个学生走。</p></div>
+    <div><div class="seats" id="squad" aria-hidden="true"></div><h3>同水平班课</h3><p>同分数、同等级的学生排在一起。难度合适，还有同伴一起开口练。</p></div>
+  </div>
+</div></section>
+
+<section class="band me"><div class="in">
+  <p class="six">6<span>年英语教学经验</span></p>
+  <div>
+    <h2 lang="en">Meet your teacher.</h2>
+    <p class="zh">先让孩子喜欢上这门新语言</p>
+    <ul>
+      <li><b>到访美国，学习原版教学模式</b>把原版课堂的方法带回日常课里</li>
+      <li><b>兴趣放在前面</b>用故事、游戏和对话，让孩子愿意听、愿意说</li>
+      <li><b>从启蒙教到专升本</b>熟悉不同阶段的学生各自需要什么</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band where"><div class="in">
+  <h2 lang="en">We come to you.</h2>
+  <p class="zh">以下地点老师上门，也可以到线下工作室上课</p>
+  <div class="post"><span>汉塘盛景苑</span><span>明星雅苑</span><span>高增和祥苑</span><span>蚌湖附近</span><span class="st">线下工作室</span></div>
+</div><div class="grass"></div></section>
+
+<section class="band hi" id="contact"><div class="in">
+  <div class="stop"><h2 lang="en">STOP<small>and say hi!</small></h2></div>
+  <div class="talk">
+    <h3>加微信时，告诉老师三件事</h3>
+    <ol><li>学生的年级</li><li>最近的英语分数或水平</li><li>想达到的目标：校内提分、KET / PET，或培养兴趣</li></ol>
+    <div class="qr">
+      <img src="wechat-qr-english.png" width="680" height="680" alt="Bingo English 微信二维码">
+      <p>长按识别二维码，添加 <b>Bingo English</b></p>
+    </div>
+    <a class="tel" href="tel:19927717815">电话 19927717815</a>
+  </div>
+</div></section>
+<footer>课程时间、地点和费用以沟通为准</footer>
+
+<nav class="bar" aria-label="联系老师"><a href="tel:19927717815">打电话</a><a href="#contact">加微信约课</a></nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const hair=['#5A3218','#17233F','#C9752D','#2B1A12','#8A4B22'],skin=['#F6C9A0','#8D5A3A','#FFD9B8','#C98F62','#F2BE93'],top=['#E2352B','#2C7BD6','#2F9E4B','#8A4FC4','#F07F1E'];
+$('wins').innerHTML=[0,1,2,3,4].map(i=>{const x=54+i*92;return `<svg x="${x}" y="92" width="78" height="98" viewBox="0 0 78 98"><rect width="78" height="98" rx="9" fill="#C9EEFF"/><path d="M0 98q4-30 39-30t39 30Z" fill="${top[i]}"/><circle cx="39" cy="50" r="22" fill="${skin[i]}"/><path d="M15 50q-2-30 24-30t24 30q-10-14-24-14T15 50Z" fill="${hair[i]}"/><circle cx="32" cy="52" r="2.8" fill="#17233F"/><circle cx="46" cy="52" r="2.8" fill="#17233F"/><path d="M32 60q7 7 14 0" fill="none" stroke="#17233F" stroke-width="2.6" stroke-linecap="round"/><rect x="1.5" y="1.5" width="75" height="95" rx="8" fill="none" stroke="#17233F" stroke-width="5"/></svg>`}).join('');
+$('whl').innerHTML=[170,700].map(x=>`<path d="M${x-62} 312a62 62 0 0 1 124 0Z" fill="#17233F"/><circle cx="${x}" cy="308" r="46" fill="#232A3A"/><circle cx="${x}" cy="308" r="24" fill="#D5DAE4"/><circle cx="${x}" cy="308" r="9" fill="#17233F"/>`).join('');
+const kid=i=>`<svg viewBox="0 0 60 84"><path d="M4 84q0-36 26-36t26 36Z" fill="${top[i]}"/><circle cx="30" cy="30" r="21" fill="${skin[i]}"/><path d="M7 30Q6 2 30 2t23 28Q43 17 30 17T7 30Z" fill="${hair[i]}"/><circle cx="23" cy="32" r="2.6" fill="#17233F"/><circle cx="37" cy="32" r="2.6" fill="#17233F"/><path d="M23 40q7 6 14 0" fill="none" stroke="#17233F" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+$('solo').innerHTML=kid(0);$('squad').innerHTML=[1,2,3,4].map(kid).join('');
+
+const L={
+ pancake:['薄煎饼','These pancakes smell so good!','这些煎饼闻起来好香！'],
+ milk:['牛奶','Can I have some more milk, please?','可以再给我一点牛奶吗？'],
+ dog:['狗','Don’t feed the dog. He already ate!','别喂狗了，它已经吃过啦！'],
+ backpack:['双肩书包','Wait! I forgot my backpack!','等一下，我忘拿书包了！'],
+ rain:['雨','It’s pouring! Grab your raincoat.','雨下得好大，快拿上雨衣。']};
+const groups=[...document.querySelectorAll('.room [data-w]')],talk=window.speechSynthesis;
+let now='pancake';
+$('words').innerHTML=Object.keys(L).map(k=>`<button data-w="${k}" lang="en">${k}</button>`).join('');
+const show=k=>{now=k;const [a,b,c]=L[k];$('w').textContent=k+' '+a;$('s').textContent=b;$('z').textContent=c;
+ groups.forEach(g=>g.classList.toggle('on',g.dataset.w===k));
+ $('words').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===k))};
+[...groups,...$('words').children].forEach(e=>e.addEventListener('click',()=>show(e.dataset.w)));
+show(now);
+// 安卓微信内置浏览器通常没有英文语音，有可用语音才显示按钮
+if(talk){
+ const check=()=>{$('hear').hidden=!talk.getVoices().some(v=>/^en/i.test(v.lang))};
+ check();talk.onvoiceschanged=check;
+ $('hear').onclick=()=>{talk.cancel();const u=new SpeechSynthesisUtterance(L[now][1]);u.lang='en-US';u.rate=.9;
+  const v=talk.getVoices().find(v=>/^en[-_]US/i.test(v.lang));if(v)u.voice=v;talk.speak(u)};
+}
+}
+</script>
+</body>
+</html>
