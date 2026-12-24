@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FF7A2F">
+<title>错题侦探 数学物理课</title>
+<meta name="description" content="小学、初中数学和物理。先找到错在哪，再决定怎么教。一对一或 2–3 人小班，老师上门。">
+<link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=Kalam:wght@400;700&family=ZCOOL+QingKe+HuangYou&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--or:#FF7A2F;--bl:#2338C4;--ink:#161B3D;--red:#D9202E;--ye:#FFE14D;
+  --t:"ZCOOL QingKe HuangYou","PingFang SC","Microsoft YaHei",sans-serif;
+  --hand:Kalam,"Kaiti SC",KaiTi,"PingFang SC",cursive;
+  --grid:linear-gradient(#cfd8f7 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#cfd8f7 1px,transparent 1px) 0 0/24px 24px,#fff}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+svg,img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(44px,6vw,84px) max(5vw,20px)}
+.in{max-width:1080px;margin:auto}
+h1,h2{font-family:var(--t);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(46px,7.4vw,88px);line-height:1.08}
+h1 span{display:block}
+h2{font-size:clamp(36px,5vw,54px);line-height:1.12}
+h3{font-size:21px;line-height:1.35}
+.sub{font-size:clamp(17px,2vw,19px);font-weight:600;margin:8px 0 26px;text-wrap:pretty}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
+
+.hero{background:var(--or);overflow:hidden;padding-top:max(34px,env(safe-area-inset-top,0px));padding-bottom:0}
+.hero .lead{font-size:clamp(18px,2.1vw,22px);font-weight:700;margin-top:14px}
+.hero svg{width:calc(100% + 40px);max-width:none;margin:14px -20px -34px}
+@media(min-width:820px){.hero .in{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:center}.hero svg{width:112%;margin:10px 0 -50px}}
+
+.game{background:var(--bl);color:#fff}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;max-width:190px;min-height:48px;border-radius:12px 12px 0 0;background:#5264DF;font-weight:700}
+.tabs [aria-selected=true]{background:#fff;color:var(--ink)}
+.desk{display:grid;background:#fff;color:var(--ink);border-radius:0 0 18px 18px;overflow:hidden}
+.sheet{background:var(--grid);padding:22px clamp(14px,3vw,34px) 26px}
+.q{font-size:18px;font-weight:700;margin-bottom:14px}
+.steps{list-style:none;display:grid;gap:6px}
+.steps button{width:100%;min-height:52px;text-align:left;font:700 clamp(22px,3vw,28px)/1.3 var(--hand);color:var(--bl);padding:6px 14px;border:3px solid transparent;border-radius:26px}
+.steps button:hover{background:#2338c412}
+.steps .ok{opacity:.55}
+.steps .hit{border-color:var(--red);color:var(--red);opacity:1}
+.find{padding:24px clamp(18px,3vw,34px) 28px;background:var(--ye)}
+.find .big{font-family:var(--t);font-size:30px;line-height:1.2}
+.find dl{margin-top:12px;display:grid;gap:12px}
+.find dt{font-weight:700}
+.find .fix{font:700 23px/1.4 var(--hand);color:var(--bl)}
+@media(min-width:820px){.desk{grid-template-columns:1.1fr 1fr}.find{min-height:370px}}
+
+.files{display:grid;gap:22px}
+.file{--c:var(--or);position:relative;margin-top:26px;background:var(--c);color:var(--f,var(--ink));border-radius:0 16px 16px 16px;padding:22px}
+.file::before{content:"";position:absolute;left:0;top:-24px;width:44%;height:25px;background:var(--c);border-radius:12px 12px 0 0}
+.file h3{font:400 31px/1.15 var(--t)}
+.file ul{list-style:none;margin-top:12px}
+.file li{padding:8px 0;border-top:2px solid color-mix(in srgb,currentColor 25%,transparent)}
+@media(min-width:760px){.files{grid-template-columns:repeat(3,1fr)}}
+
+.proof{background:var(--ye)}
+.shots{display:grid;gap:30px}
+figure h3{margin-bottom:2px}
+figure p{margin-bottom:14px}
+figure img{width:100%;background:#fff;border-radius:14px;padding:8px;box-shadow:0 0 0 3px var(--ink)}
+.note{margin-top:22px}
+@media(min-width:760px){.shots{grid-template-columns:1fr 1fr;gap:44px}}
+
+.who{background:var(--or)}
+.who .in{display:grid;gap:30px;justify-items:center}
+.badge{width:min(300px,82vw);background:#fff;border-radius:22px;padding:18px 24px 26px;text-align:center;position:relative;margin-top:44px;transform:rotate(-2.5deg)}
+.badge::before{content:"";position:absolute;left:50%;top:-170px;width:34px;height:174px;margin-left:-17px;background:var(--bl)}
+.badge::after{content:"";position:absolute;left:50%;top:-8px;width:60px;height:20px;margin-left:-30px;border-radius:7px;background:#C3CBE0;box-shadow:inset 0 -5px #8F9ABB}
+.badge svg{width:170px;margin:22px auto 10px}
+.badge b{font:400 40px/1.1 var(--t);display:block}
+.facts{width:100%}
+.facts ul{list-style:none;margin-top:18px}
+.facts li{padding:13px 0;border-top:2px solid #161b3d40;font-size:18px;font-weight:600}
+.who{overflow:hidden}
+@media(min-width:760px){.who .in{grid-template-columns:340px 1fr;gap:70px;align-items:center}}
+
+.fee{width:100%;border-collapse:collapse}
+.fee td{padding:16px 0;border-top:2px solid var(--ink);vertical-align:top}
+.fee tr:last-child td{border-bottom:2px solid var(--ink)}
+.fee td:first-child{font-weight:700;font-size:18px;padding-right:12px}
+.fee small{display:block;font-weight:400;font-size:15px}
+.fee td:last-child{text-align:right;white-space:nowrap}
+.fee strong{font:400 36px/1 var(--t);color:var(--red)}
+
+.code{background:#fff;padding-top:0}
+.code .in{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between;background:var(--ye);border-radius:18px;padding:22px 24px}
+.code a{font-weight:700;display:inline-grid;place-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none}
+
+.hi{background:var(--bl);color:#fff}
+.hi .in{display:grid;gap:30px}
+.hi ol{padding-left:1.3em;font-size:18px}
+.hi .loc{margin-top:22px}
+.qr{background:#fff;color:var(--ink);border-radius:22px;padding:18px;text-align:center}
+.qr img{width:min(270px,100%);margin:auto}
+.qr button{background:var(--ink);color:#fff;border-radius:99px;min-height:46px;padding:0 24px;font-weight:700;margin-top:10px}
+@media(min-width:760px){.hi .in{grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}}
+footer{padding:20px;text-align:center;font-size:13px}
+
+.bar{position:fixed;inset:auto 0 0;z-index:9;background:#fff;display:flex;justify-content:center;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 14px #161b3d26}
+.bar a{flex:1;max-width:260px;min-height:50px;display:grid;place-items:center;border-radius:99px;font-weight:700;font-size:17px;text-decoration:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.bar a:last-child{flex:1.5;background:var(--red);color:#fff;box-shadow:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div class="in">
+  <div>
+    <h1><span>先找到错在哪，</span><span>再决定怎么教</span></h1>
+    <p class="lead">小学、初中 数学 / 物理</p>
+    <p>一对一或 2–3 人小班，每节 60 分钟</p>
+    <p>上门：汉塘盛景苑、明星雅苑、高增和祥苑、蚌湖附近</p>
+  </div>
+  <svg viewBox="0 0 640 540" aria-hidden="true">
+    <defs>
+      <pattern id="gr" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#C5D0F5" stroke-width="1.6"/></pattern>
+      <clipPath id="lens"><circle cx="392" cy="196" r="100"/></clipPath>
+    </defs>
+    <g transform="rotate(-5 300 300)">
+      <path d="M72 62h440v520H72z" fill="#D85A14"/><path d="M56 46h440v520H56z" fill="#fff"/><path d="M56 46h440v520H56z" fill="url(#gr)"/>
+      <path d="M104 46v520" stroke="#F28A93" stroke-width="3"/>
+      <g font-family="Kalam,Kaiti SC,cursive" font-weight="700" font-size="46" fill="#2338C4">
+        <text x="126" y="122">5 − (2 − x) = 7</text><text x="126" y="212">5 − 2 − x = 7</text><text x="126" y="302">3 − x = 7</text><text x="126" y="392">x = −4</text></g>
+      <path d="m300 360 52 52m0-52-52 52" stroke="#D9202E" stroke-width="11" stroke-linecap="round"/>
+    </g>
+    <path d="m466 278 116 128" stroke="#D85A14" stroke-width="46" stroke-linecap="round" transform="translate(12 14)"/>
+    <path d="m462 270 32 35" stroke="#C3CBE0" stroke-width="24"/>
+    <path d="m492 302 92 101" stroke="#161B3D" stroke-width="44" stroke-linecap="round"/><path d="m488 312 84 92" stroke="#48508A" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="392" cy="196" r="112" fill="#161B3D"/>
+    <g clip-path="url(#lens)"><path d="M280 84h224v224H280z" fill="#F4F8FF"/><path d="M280 122h224M280 178h224M280 234h224M280 290h224M308 84v224M364 84v224M420 84v224M476 84v224" stroke="#C5D0F5" stroke-width="3"/>
+      <text x="392" y="234" text-anchor="middle" font-family="Kalam,Kaiti SC,cursive" font-weight="700" font-size="112" fill="#D9202E" word-spacing="-26">− x</text></g>
+    <path d="M314 172q12-46 54-60" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="392" cy="196" r="106" fill="none" stroke="#E4E9F7" stroke-width="7"/>
+    <g transform="rotate(24 90 470)"><path d="M-30 446h190v44H-30z" fill="#FFE14D"/><path d="M-30 474h190v16H-30z" fill="#E8BE1E"/><path d="m160 446 48 22-48 22Z" fill="#F7D3AE"/><path d="m190 460 18 8-18 8Z" fill="#161B3D"/></g>
+  </svg>
+</div></header>
+
+<section class="band game"><div class="in">
+  <h2>来破一道错题</h2>
+  <p class="sub">点出你觉得最先出错的那一步</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="desk">
+    <div class="sheet"><p class="q" id="q"></p><ol class="steps" id="steps"></ol></div>
+    <div class="find" id="find" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>同样是丢分，原因不一样</h2>
+  <p class="sub">先分清是没听懂、不会用，还是粗心，再对着补</p>
+  <div class="files">
+    <div class="file"><h3>小学数学</h3><ul><li>计算：进位、退位、小数点</li><li>应用题：读懂题目在问什么</li><li>图形：周长和面积不混用</li></ul></div>
+    <div class="file" style="--c:var(--bl);--f:#fff"><h3>初中数学</h3><ul><li>代数：去括号、移项、符号</li><li>函数：图象和式子对得上</li><li>几何：每一步都说得出理由</li></ul></div>
+    <div class="file" style="--c:var(--ye)"><h3>初中物理</h3><ul><li>单位：先换算再代公式</li><li>受力：先画图再列式</li><li>电路：看清串联和并联</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band proof"><div class="in">
+  <h2>每道错题都留下线索</h2>
+  <p class="sub">老师用自己的备课工具，给每个学生单独记录</p>
+  <div class="shots">
+    <figure><h3>哪里薄弱，看得见</h3><p>按知识点算得分率，每次错因都记下来</p><img src="tool-weak.png" width="880" height="818" loading="lazy" alt="薄弱点页面示例：去括号得分率 33%，列出每次错题和错因"></figure>
+    <figure><h3>下节课讲什么，有依据</h3><p>薄弱的重讲，没学的安排新课，不稳的多练</p><img src="tool-advice.png" width="880" height="982" loading="lazy" alt="教学建议页面示例：重讲、安排新课、多练几题三组知识点"></figure>
+  </div>
+  <p class="note">图中为示例数据，不是真实学生。课间想练一练，可以在微信搜小程序<b>「打卡熊熊」</b>，免费、不用登录。</p>
+</div></section>
+
+<section class="band who"><div class="in">
+  <div class="badge">
+    <svg viewBox="0 0 170 150" aria-hidden="true"><path d="M20 150q0-52 65-52t65 52Z" fill="#2338C4"/><path d="m66 98 19 26 19-26Z" fill="#fff"/><path d="M42 66q-4 44 6 54h74q10-10 6-54Z" fill="#33204A"/><ellipse cx="85" cy="74" rx="33" ry="36" fill="#F6C9A0"/><path d="M50 62q35-18 70 0v-10H50Z" fill="#33204A"/><path d="M48 50q0-40 37-40t37 40Z" fill="#C9752D"/><path d="M48 40h74v10H48Z" fill="#161B3D"/><path d="M26 56q59-20 118 0-8-12-24-12H50q-16 0-24 12Z" fill="#A55A1D"/><circle cx="73" cy="76" r="4" fill="#161B3D"/><circle cx="97" cy="76" r="4" fill="#161B3D"/><path d="M75 91q10 9 20 0" fill="none" stroke="#161B3D" stroke-width="3.5" stroke-linecap="round"/></svg>
+    <b>李老师</b>数学 / 物理、逻辑思维
+  </div>
+  <div class="facts">
+    <h2>只提问，不代做</h2>
+    <p style="font-size:18px;margin-top:8px">自己想出来的那一刻，才是真的学会。</p>
+    <ul><li>3 年教龄，带过 10+ 名学生</li><li>汕头大学，电子信息工程专业</li><li>实名认证，可查背景</li><li>有耐心，擅长把概念讲直白</li></ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>收费</h2>
+  <p class="sub">可以先约一节体验课，合适再继续</p>
+  <table class="fee">
+    <tr><td>体验课<small>60 分钟</small></td><td><strong>100</strong> 元</td></tr>
+    <tr><td>正式课和学期套餐<small>按年级、科目和班型定</small></td><td><a href="#contact"><b>加微信咨询</b></a></td></tr>
+  </table>
+</div></section>
+
+<section class="band code"><div class="in"><div><h3>也教少儿编程和 AI 探索</h3><p>Scratch、micro:bit、训练 AI 模型</p></div><a href="index.html">看编程课</a></div></section>
+
+<section class="band hi" id="contact"><div class="in">
+  <div>
+    <h2>拍一张错题发过来</h2>
+    <p class="sub">加微信时，附上这三样，聊起来更快</p>
+    <ol><li>孩子的年级和科目</li><li>最近一张试卷，或几道错题</li><li>方便上课的时间</li></ol>
+    <p class="loc"><b>上门地点</b><br>汉塘盛景苑、明星雅苑、高增和祥苑、蚌湖附近</p>
+    <p class="loc"><b>电话</b> <a href="tel:19128976691">19128976691</a></p>
+  </div>
+  <div class="qr"><img src="wechat-qr.jpg" width="600" height="526" alt="李老师微信二维码"><p>长按识别，或搜索微信号 <b id="wx">lxyht2010</b></p><button id="copy">复制微信号</button></div>
+</div></section>
+<footer>具体课程安排和费用以沟通为准</footer>
+
+<nav class="bar" aria-label="联系老师"><a href="tel:19128976691">打电话</a><a href="#contact">加微信约试课</a></nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// bad：最先出错的步骤下标
+const C=[
+ {n:'小学数学',q:'花坛长 8 米、宽 5 米，四周围一圈篱笆，要多长？',s:['长 8 米，宽 5 米','8 × 5 = 40','答：要 40 米'],bad:1,
+  why:'把周长算成了面积',fix:'(8 + 5) × 2 = 26 米',next:'先用手指沿着图形描一圈，分清“一圈”和“一片”，再练 3 道混合题。'},
+ {n:'初中数学',q:'解方程 5 − (2 − x) = 7',s:['5 − 2 − x = 7','3 − x = 7','−x = 4','x = −4'],bad:0,
+  why:'括号前是负号，去括号时后一项没变号',fix:'5 − 2 + x = 7，x = 4',next:'只练去括号，不急着解方程。符号稳了，再回到完整的题。'},
+ {n:'初中物理',q:'10 分钟走了 600 米，速度是多少米每秒？',s:['v = s ÷ t','v = 600 ÷ 10','v = 60 m/s'],bad:1,
+  why:'时间没有换成秒',fix:'v = 600 ÷ 600 = 1 m/s',next:'养成两个习惯：代入前先统一单位；算完想一想，人走路能有每秒 60 米吗？'}];
+let c=1;
+const say=(big,p)=>$('find').innerHTML=`<p class="big">${big}</p><p>${p}</p>`;
+const load=i=>{c=i;const k=C[i];
+ $('tabs').innerHTML=C.map((x,j)=>`<button role="tab" aria-selected="${j===i}" data-i="${j}">${x.n}</button>`).join('');
+ $('q').textContent=k.q;
+ $('steps').innerHTML=k.s.map((t,j)=>`<li><button data-j="${j}">${t}</button></li>`).join('');
+ say('错在哪一步？',`这份答案一共 ${k.s.length} 步，结果是错的。点一点步骤，找出源头。`)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){load(+b.dataset.i);$('tabs').children[c].focus()}};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const j=+b.dataset.j,k=C[c];
+ if(j<k.bad){b.className='ok';say('这一步没问题','再往下看一步。')}
+ else if(j>k.bad){b.className='ok';say('这一步是被带错的','它照着前面的错误往下算，源头还在更前面。')}
+ else{b.className='hit';$('find').innerHTML=`<p class="big">找到了！</p><dl><div><dt>错因</dt><dd>${k.why}</dd></div><div><dt>正确写法</dt><dd class="fix">${k.fix}</dd></div><div><dt>下节课怎么补</dt><dd>${k.next}</dd></div></dl>`}};
+load(1);
+$('copy').onclick=async()=>{const t=$('wx').textContent;let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch{
+  const i=document.createElement('textarea');i.value=t;i.style.cssText='position:fixed;opacity:0';document.body.append(i);i.select();ok=document.execCommand('copy');i.remove()}
+ $('copy').textContent=ok?'已复制，去微信添加':'请长按微信号复制'};
+}
+</script>
+</body>
+</html>
