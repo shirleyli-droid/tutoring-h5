@@ -31,7 +31,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .hero .txt{padding:max(34px,env(safe-area-inset-top,0px)) max(5vw,20px) 0;position:relative;z-index:1}
 .hero .lead{font-size:clamp(18px,2.2vw,23px);font-weight:700;margin-top:16px;line-height:1.45}
 .hero .facts{margin-top:6px;font-size:16px;font-weight:500}
-.scene{position:relative;height:clamp(330px,40vw,500px);margin-top:-26px}
+.plus{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.plus b{background:var(--red);color:#fff;border-radius:10px;padding:6px 14px;font-size:clamp(17px,2.1vw,24px);line-height:1.4}
+.scene{position:relative;height:clamp(330px,40vw,500px);margin-top:-14px}
+@media(min-width:760px){.scene{margin-top:-50px}}
 .scene .bg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .bus{position:absolute;bottom:5%;right:-14px;width:clamp(500px,64vw,820px);max-width:none;animation:drive 1.5s cubic-bezier(.2,.75,.3,1) both}
 @keyframes drive{from{transform:translateX(-45%)}to{transform:none}}
@@ -133,6 +136,7 @@ footer{padding:20px;text-align:center;font-size:13px}
     <h1 lang="en">Don’t just learn English. <span style="display:block">Live English.</span></h1>
     <p class="lead">幼儿启蒙、小初高、专升本、KET / PET</p>
     <p class="facts">6 年教学经验，校内同步 + 英语原版教学</p>
+    <p class="plus"><b>老师曾赴美学习原版教学</b><b>可上门，也可到线下工作室</b></p>
   </div></div>
   <div class="scene" aria-hidden="true">
     <svg class="bg" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice">
